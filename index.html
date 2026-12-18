@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SKY CRED — Check the sky's credit score before you step out. Live weather conditions for any city with simple, actionable recommendations.">
+  <meta name="theme-color" content="#060b1c">
+  <meta property="og:title" content="SKY CRED — Check the sky's credit score before you step out.">
+  <meta property="og:description" content="Live weather, simple recommendations. Search any city and see whether it's a Perfect Day or a Rain Check.">
+  <title>SKY CRED — Check the sky's credit score before you step out.</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='.55' stop-color='%23818cf8'/%3E%3Cstop offset='1' stop-color='%23f0abfc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='46' height='46' rx='14' fill='url(%23g)'/%3E%3Cpath d='M12 32a12 12 0 0 1 24 0' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M24 32l8.5-9.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='32' r='3' fill='%23fff'/%3E%3C/svg%3E" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-theme="haze">
+
+  <!-- Icon sprite (inline, no external icon dependency) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="icon-droplet" viewBox="0 0 24 24"><path d="M12 3.2s6 6.2 6 10.4a6 6 0 0 1-12 0c0-4.2 6-10.4 6-10.4z"/></symbol>
+    <symbol id="icon-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24"><path d="M17.5 19H7a4.5 4.5 0 0 1-.9-8.9 6.5 6.5 0 0 1 12.5 1.4A3.8 3.8 0 0 1 17.5 19z"/></symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2.2 12S5.8 5.5 12 5.5 21.8 12 21.8 12 18.2 18.5 12 18.5 2.2 12 2.2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="icon-gauge" viewBox="0 0 24 24"><path d="M4.2 18a9 9 0 1 1 15.6 0"/><path d="M12 14.5l4-4.2"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-thermo" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7.5"/></symbol>
+    <symbol id="icon-history" viewBox="0 0 24 24"><path d="M3.2 12a8.8 8.8 0 1 0 2.9-6.5L3 8.2"/><path d="M3 3.8v4.4h4.4"/><path d="M12 7.6V12l2.8 1.8"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.4L4 8.2"/><path d="M4 4v4.2h4.2"/><path d="M4 13a8 8 0 0 0 14.3 4.4L20 15.8"/><path d="M20 20v-4.2h-4.2"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M5.5 15H4.6A2.1 2.1 0 0 1 2.5 12.9V4.6A2.1 2.1 0 0 1 4.6 2.5h8.3a2.1 2.1 0 0 1 2.1 2.1v.9"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M4.5 12.6l4.8 4.8L19.5 6.8"/></symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M12 3.4L2.6 19.8h18.8L12 3.4z"/><path d="M12 9.6v4.6"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="M11 3.5l1.9 4.9 4.9 1.9-4.9 1.9L11 17.1l-1.9-4.9-4.9-1.9 4.9-1.9L11 3.5z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5"/><path d="M15.5 7l5 5-5 5"/><path d="M13.6 4.8l-3.2 14.4"/></symbol>
+    <symbol id="icon-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8"/><path d="M9.4 4.3L12 6.3l2.6-2M9.4 19.7l2.6-2 2.6 2M4.4 10.6l.6-3.3-3-.9M19.6 13.4l-.6 3.3 3 .9M4.4 13.4l.6 3.3-3 .9M19.6 10.6l-.6-3.3 3-.9"/></symbol>
+    <symbol id="icon-umbrella" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6.2a2.4 2.4 0 0 0 4.8 0"/><path d="M12 3v1.2"/></symbol>
+    <symbol id="icon-wifi-off" viewBox="0 0 24 24"><path d="M2 8.8a16 16 0 0 1 4.4-2.9M10.2 5.1A16 16 0 0 1 22 8.8"/><path d="M5.5 12.6a11 11 0 0 1 3.3-2M15.1 10.5a11 11 0 0 1 3.4 2.1"/><path d="M8.8 16.2a6 6 0 0 1 6.4 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/><path d="M3 3l18 18"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 2.8l8 3v6c0 4.6-3.2 8-8 9.4-4.8-1.4-8-4.8-8-9.4v-6l8-3z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.6"/></symbol>
+    <symbol id="icon-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2.2"/><rect x="3" y="13" width="18" height="7" rx="2.2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+    <symbol id="icon-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3L20 3.5M16.5 7l3 3M14 9.5l2 2"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Ambient background -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="app">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <defs>
+              <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#38bdf8"/>
+                <stop offset="0.55" stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#f0abfc"/>
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="46" height="46" rx="14" fill="url(#brand-grad)"/>
+            <rect x="1" y="1" width="46" height="46" rx="14" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+            <path d="M12 32a12 12 0 0 1 24 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="M12.6 28.2l2.6 2.2M19.4 22.9l1.8 2.8M28.4 21.4l.5 3.3M35.4 28.2l-2.6 2.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+            <path d="M24 32l8.5-9.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="24" cy="32" r="3" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">SKY<span class="brand-name-accent">CRED</span></span>
+          <span class="brand-tagline">Check the sky's credit score before you step out.</span>
+        </span>
+      </a>
+      <div class="header-meta">
+        <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>Live weather</span>
+      </div>
+    </header>
+
+    <main id="main" class="main" tabindex="-1">
+      <!-- Search + popular cities -->
+      <section class="search-panel" aria-label="City search">
+        <h1 class="sr-only">Check the weather credit of any city</h1>
+        <form id="search-form" class="search-form" role="search" novalidate>
+          <div class="search-field" id="search-field">
+            <span class="search-icon" aria-hidden="true"><svg class="icon"><use href="#icon-search"></use></svg></span>
+            <label class="sr-only" for="city-input">City name</label>
+            <input
+              class="search-input"
+              id="city-input"
+              name="city"
+              type="text"
+              value="Mumbai"
+              placeholder="Search any city…"
+              autocomplete="off"
+              autocapitalize="words"
+              spellcheck="false"
+              enterkeyhint="search"
+              maxlength="100"
+              aria-describedby="search-error"
+            >
+            <button class="btn btn-primary search-submit" id="search-button" type="submit">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label">Search</span>
+            </button>
+          </div>
+          <p class="search-error" id="search-error" role="alert" hidden></p>
+        </form>
+
+        <div class="popular">
+          <span class="popular-label" aria-hidden="true">Popular</span>
+          <div class="chips" id="popular-chips" role="group" aria-label="Popular cities"></div>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <!-- Weather column -->
+        <section class="weather-column" aria-label="Weather report">
+
+          <!-- Error banner shown when previous valid data is still displayed -->
+          <div class="alert" id="error-banner" role="alert" hidden>
+            <span class="alert-icon" aria-hidden="true"><svg class="icon"><use id="error-banner-icon-use" href="#icon-alert"></use></svg></span>
+            <div class="alert-body">
+              <p class="alert-title" id="error-banner-title"></p>
+              <p class="alert-message" id="error-banner-message"></p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="error-banner-retry">
+              <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg><span>Retry</span>
+            </button>
+          </div>
+
+          <!-- Updating indicator shown while previous data is visible -->
+          <div class="updating-bar" id="updating-bar" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="updating-text">Updating weather…</span>
+          </div>
+
+          <!-- Initial loading skeleton -->
+          <div class="skeleton-layout" id="weather-skeleton" hidden>
+            <div class="loading-row" role="status">
+              <span class="spinner spinner-lg" aria-hidden="true"></span>
+              <span id="skeleton-status-text">Fetching live weather…</span>
+            </div>
+            <div class="skeleton-cards" aria-hidden="true">
+              <div class="card skeleton-hero">
+                <div class="skeleton-hero-left">
+                  <div class="sk sk-line" style="width: 42%; height: 26px;"></div>
+                  <div class="sk sk-line" style="width: 30%; height: 14px;"></div>
+                  <div class="skeleton-hero-temp">
+                    <div class="sk sk-circle" style="width: 92px; height: 92px;"></div>
+                    <div class="sk sk-block" style="width: 170px; height: 76px;"></div>
+                  </div>
+                  <div class="sk sk-line" style="width: 46%; height: 18px;"></div>
+                </div>
+                <div class="sk skeleton-hero-right"></div>
+              </div>
+              <div class="skeleton-metrics">
+                <div class="card sk-metric"><div class="sk sk-line" style="width: 55%;"></div><div class="sk sk-block" style="width: 68%; height: 34px;"></div><div class="sk sk-line" style="width: 100%; height: 6px;"></div></div>
+                <div class="card sk-metric"><div class="sk sk-line" style="width: 45%;"></div><div class="sk sk-block" style="width: 74%; height: 34px;"></div><div class="sk sk-line" style="width: 100%; height: 6px;"></div></div>
+                <div class="card sk-metric"><div class="sk sk-line" style="width: 50%;"></div><div class="sk sk-block" style="width: 58%; height: 34px;"></div><div class="sk sk-line" style="width: 100%; height: 6px;"></div></div>
+              </div>
+              <div class="card sk-details">
+                <div class="sk sk-line" style="width: 26%; height: 16px;"></div>
+                <div class="sk-details-grid">
+                  <div class="sk sk-block"></div><div class="sk sk-block"></div><div class="sk sk-block"></div>
+                  <div class="sk sk-block"></div><div class="sk sk-block"></div><div class="sk sk-block"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fatal error state (no weather data available yet) -->
+          <div class="card error-state" id="weather-error" role="alert" hidden>
+            <div class="error-state-icon" id="weather-error-icon" aria-hidden="true">
+              <svg class="icon"><use id="weather-error-icon-use" href="#icon-alert"></use></svg>
+            </div>
+            <p class="error-state-eyebrow">SKY CRED check failed</p>
+            <h2 class="error-state-title" id="weather-error-title"></h2>
+            <p class="error-state-message" id="weather-error-message"></p>
+            <p class="error-state-hint" id="weather-error-hint"></p>
+            <button type="button" class="btn btn-primary" id="weather-error-retry">
+              <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg><span>Retry</span>
+            </button>
+          </div>
+
+          <!-- Weather content (rendered from API response) -->
+          <div class="weather-content" id="weather-content" hidden>
+
+            <article class="card hero-card" id="hero-card" aria-labelledby="hero-city">
+              <div class="hero-stale" id="hero-stale" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#icon-history"></use></svg>
+                <span>Showing the last successful result for <strong id="hero-stale-city"></strong> — not the latest search.</span>
+              </div>
+
+              <div class="hero-grid">
+                <div class="hero-main">
+                  <div class="hero-top">
+                    <div class="hero-location">
+                      <span class="location-pin" aria-hidden="true"><svg class="icon"><use href="#icon-pin"></use></svg></span>
+                      <div class="hero-location-copy">
+                        <h2 class="hero-city" id="hero-city" tabindex="-1"></h2>
+                        <p class="hero-region" id="hero-region"></p>
+                      </div>
+                    </div>
+                    <div class="hero-time">
+                      <span class="hero-time-label"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg>Local time</span>
+                      <span class="hero-time-value" id="hero-localtime"></span>
+                      <span class="hero-time-zone" id="hero-timezone"></span>
+                    </div>
+                  </div>
+
+                  <div class="hero-weather">
+                    <div class="hero-icon-wrap">
+                      <img class="hero-icon" id="hero-icon" src="" alt="" width="128" height="128" decoding="async">
+                    </div>
+                    <div class="hero-temp-block">
+                      <span class="sr-only">Temperature:</span>
+                      <p class="hero-temp" id="hero-temp">
+                        <span class="hero-temp-value" id="hero-temp-value"></span><span class="hero-temp-unit">°C</span>
+                      </p>
+                      <p class="hero-condition" id="hero-condition"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="personality" id="personality-panel" role="group" aria-labelledby="personality-title" data-tone="neutral">
+                  <p class="personality-eyebrow">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+                    Sky personality
+                  </p>
+                  <div class="personality-body">
+                    <div class="gauge" id="personality-gauge" aria-hidden="true"></div>
+                    <div class="personality-copy">
+                      <h3 class="personality-title" id="personality-title"></h3>
+                      <p class="personality-desc" id="personality-desc"></p>
+                    </div>
+                  </div>
+                  <p class="personality-note">App-generated interpretation · not a real credit score</p>
+                </div>
+              </div>
+            </article>
+
+            <section class="metrics-primary" aria-label="Primary weather metrics">
+              <article class="card metric-card" data-metric="humidity">
+                <div class="metric-head">
+                  <span class="metric-icon" aria-hidden="true"><svg class="icon"><use href="#icon-droplet"></use></svg></span>
+                  <h3 class="metric-label">Humidity</h3>
+                </div>
+                <p class="metric-value"><span id="metric-humidity-value"></span><span class="metric-unit">%</span></p>
+                <div class="meter" aria-hidden="true"><span class="meter-fill" id="metric-humidity-fill"></span></div>
+              </article>
+
+              <article class="card metric-card" data-metric="wind">
+                <div class="metric-head">
+                  <span class="metric-icon" aria-hidden="true"><svg class="icon"><use href="#icon-wind"></use></svg></span>
+                  <h3 class="metric-label">Wind</h3>
+                </div>
+                <p class="metric-value"><span id="metric-wind-value"></span><span class="metric-unit">km/h</span></p>
+                <div class="meter" aria-hidden="true"><span class="meter-fill" id="metric-wind-fill"></span></div>
+              </article>
+
+              <article class="card metric-card" data-metric="uv">
+                <div class="metric-head">
+                  <span class="metric-icon" aria-hidden="true"><svg class="icon"><use href="#icon-sun"></use></svg></span>
+                  <h3 class="metric-label">UV index</h3>
+                </div>
+                <p class="metric-value"><span id="metric-uv-value"></span><span class="metric-unit metric-unit-soft">Index</span></p>
+                <div class="meter" aria-hidden="true"><span class="meter-fill" id="metric-uv-fill"></span></div>
+              </article>
+            </section>
+
+            <section class="card details-card" aria-labelledby="details-title">
+              <div class="section-head">
+                <h3 class="section-title" id="details-title">More conditions</h3>
+                <span class="section-sub" id="details-city"></span>
+              </div>
+              <dl class="details-grid">
+                <div class="detail-item">
+                  <dt><span class="detail-icon" aria-hidden="true"><svg class="icon"><use href="#icon-cloud"></use></svg></span>Cloud coverage</dt>
+                  <dd id="detail-cloud"></dd>
+                </div>
+                <div class="detail-item">
+                  <dt><span class="detail-icon" aria-hidden="true"><svg class="icon"><use href="#icon-eye"></use></svg></span>Visibility</dt>
+                  <dd id="detail-visibility"></dd>
+                </div>
+                <div class="detail-item">
+                  <dt><span class="detail-icon" aria-hidden="true"><svg class="icon"><use href="#icon-gauge"></use></svg></span>Pressure</dt>
+                  <dd id="detail-pressure"></dd>
+                </div>
+                <div class="detail-item">
+                  <dt><span class="detail-icon" aria-hidden="true"><svg class="icon"><use href="#icon-wind"></use></svg></span>Wind speed</dt>
+                  <dd><span id="detail-wind"></span><span class="detail-extra" id="detail-wind-dir"></span></dd>
+                </div>
+                <div class="detail-item">
+                  <dt><span class="detail-icon" aria-hidden="true"><svg class="icon"><use href="#icon-thermo"></use></svg></span>Temperature (F)</dt>
+                  <dd id="detail-tempf"></dd>
+                </div>
+                <div class="detail-item">
+                  <dt><span class="detail-icon" aria-hidden="true"><svg class="icon"><use href="#icon-history"></use></svg></span>Last updated</dt>
+                  <dd id="detail-updated"></dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+        </section>
+
+        <!-- Developer JSON viewer -->
+        <aside class="json-column" aria-label="API response viewer">
+          <section class="card json-card" aria-labelledby="json-title">
+            <header class="json-head">
+              <div class="json-head-left">
+                <span class="json-icon" aria-hidden="true"><svg class="icon"><use href="#icon-code"></use></svg></span>
+                <div class="json-head-copy">
+                  <h2 class="json-title" id="json-title">API Response</h2>
+                  <p class="json-sub" id="json-meta">Waiting for data…</p>
+                </div>
+              </div>
+              <span class="status-pill" id="json-status" data-state="idle">Idle</span>
+            </header>
+
+            <div class="json-toolbar">
+              <div class="tabs" role="tablist" aria-label="JSON view mode">
+                <button class="tab is-active" type="button" role="tab" id="tab-formatted" aria-selected="true" aria-controls="json-panel" tabindex="0" data-view="formatted">Formatted</button>
+                <button class="tab" type="button" role="tab" id="tab-raw" aria-selected="false" aria-controls="json-panel" tabindex="-1" data-view="raw">Raw</button>
+              </div>
+              <button class="btn btn-ghost copy-btn" type="button" id="copy-json" disabled>
+                <svg class="icon copy-icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                <svg class="icon check-icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+                <span id="copy-label">Copy</span>
+              </button>
+            </div>
+
+            <div class="json-panel" id="json-panel" role="tabpanel" aria-labelledby="tab-formatted">
+              <div class="json-placeholder" id="json-placeholder">
+                <span class="spinner spinner-lg" id="json-placeholder-spinner" aria-hidden="true"></span>
+                <span id="json-placeholder-text">Fetching live response…</span>
+              </div>
+              <pre class="json-pre" id="json-pre" tabindex="0" role="region" aria-label="Weather API JSON response" hidden><code id="json-code"></code></pre>
+            </div>
+            <p class="sr-only" id="copy-feedback" role="status" aria-live="polite"></p>
+          </section>
+          <p class="json-footnote">Raw view preserves the exact WeatherAPI response text.</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Weather data by <a href="https://www.weatherapi.com/" target="_blank" rel="noopener noreferrer">WeatherAPI.com</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        SKY CRED personalities are application-generated interpretations, not a real credit score.
+      </p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live-status" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

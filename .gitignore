@@ -1,0 +1,15 @@
+# Dependencies & build output
+node_modules/
+
+# Local environment (API key) — configure in Vercel project settings instead
+.env
+.env.local
+.env.*.local
+
+# Vercel / tooling
+.vercel
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
