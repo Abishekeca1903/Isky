@@ -1,8 +1,8 @@
 {
-  "name": "sky-cred",
+  "name": "i-sky",
   "version": "1.0.0",
   "private": true,
-  "description": "SKY CRED — Check the sky's credit score before you step out. A lightweight weather app with simple, contextual recommendations.",
+  "description": "I SKY — Check the sky's credit score before you step out. A lightweight weather app with simple, contextual recommendations.",
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js"

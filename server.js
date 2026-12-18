@@ -167,7 +167,7 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`SKY CRED dev server running at http://${HOST === '127.0.0.1' ? 'localhost' : HOST}:${PORT}`);
+  console.log(`I SKY dev server running at http://${HOST === '127.0.0.1' ? 'localhost' : HOST}:${PORT}`);
   if (!process.env.WEATHER_API_KEY) {
     console.warn('Warning: WEATHER_API_KEY is not set. Add it to .env before searching.');
   }

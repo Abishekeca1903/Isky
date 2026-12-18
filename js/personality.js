@@ -1,5 +1,5 @@
 /**
- * SKY CRED weather interpretation ("Sky personality") — FR-05.
+ * I SKY weather interpretation ("Sky personality") — FR-05.
  *
  * Inputs: temperature (°C), weather condition (code + text) and wind speed (km/h).
  * Overlapping conditions are resolved with this priority order:

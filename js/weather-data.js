@@ -12,7 +12,7 @@ function isRecord(value) {
 
 function invalidPayload(field) {
   if (typeof console !== 'undefined' && console.warn) {
-    console.warn(`[SKY CRED] Unexpected weather payload — invalid field: ${field}`);
+    console.warn(`[I SKY] Unexpected weather payload — invalid field: ${field}`);
   }
   return createError(ERROR_KINDS.UNEXPECTED);
 }

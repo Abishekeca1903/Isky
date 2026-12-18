@@ -1,0 +1,7 @@
+# Never upload local secrets or tooling state to a deployment.
+.env
+.env.*
+!.env.example
+.vercel
+node_modules/
+*.log

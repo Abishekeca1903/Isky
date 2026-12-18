@@ -1,5 +1,5 @@
 /**
- * SKY CRED — application controller.
+ * I SKY — application controller.
  * Owns state, request sequencing (so stale responses can never overwrite newer ones),
  * and wires DOM events to the API client and the UI renderer.
  */
